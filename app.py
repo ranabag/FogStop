@@ -14,7 +14,7 @@ from aws_lambda_powertools import Logger, __version__
 from aws_lambda_powertools.event_handler import APIGatewayHttpResolver, Response
 
 ROOT = Path(__file__).resolve().parent
-DB = os.getenv("FOGSTOP_DB", str(ROOT / "trip.sqlite"))
+DB = os.getenv("FOGSTOP_DB", "/tmp/fogstop.sqlite" if os.getenv("VERCEL") else str(ROOT / "trip.sqlite"))
 api = APIGatewayHttpResolver()
 log = Logger(service="fogstop")
 # Minutes past midnight on a fictional winter weekday in Delhi.
@@ -88,7 +88,7 @@ def project(state, stop, walk, early, request_id, elapsed=0):
     return {**state, "now": now, "stops": rows, "stop": stop, "walk": walk, "early": early,
             "leave": leave, "remaining": remaining, "extra": min(remaining, delay - target["margin"]),
             "status": status, "engine": "AWS Lambda Powertools " + __version__,
-            "store": "Amazon DynamoDB" if TABLE else "Local SQLite",
+            "store": "Amazon DynamoDB" if TABLE else "Temporary SQLite" if os.getenv("VERCEL") else "Local SQLite",
             "request": request_id}
 
 def result(data, code=200):
@@ -192,6 +192,41 @@ class Local(BaseHTTPRequestHandler):
 
     def log_message(self, *args):
         pass
+
+
+# Vercel Python WSGI entry point. Leave the Lambda and local handlers intact.
+def app(environ, start_response):
+    from http import HTTPStatus
+
+    def reply(status, body, headers):
+        payload = body.encode("utf-8")
+        start_response(f"{status} {HTTPStatus(status).phrase}",
+                       list(headers.items()) + [("Content-Length", str(len(payload)))])
+        return [payload]
+
+    path = environ["PATH_INFO"]
+    method = environ["REQUEST_METHOD"]
+    query = environ.get("QUERY_STRING", "")
+    try:
+        size = int(environ.get("CONTENT_LENGTH") or 0)
+        if not 0 <= size <= 4096:
+            return reply(413, "Body too large", {"Content-Type": "text/plain"})
+        body = environ["wsgi.input"].read(size).decode("utf-8") if size else None
+    except ValueError:
+        return reply(400, "Bad request", {"Content-Type": "text/plain"})
+    event = {
+        "version": "2.0", "rawPath": path, "rawQueryString": query,
+        "routeKey": "$default", "body": body, "isBase64Encoded": False,
+        "headers": {"x-fogstop": environ.get("HTTP_X_FOGSTOP", ""),
+                    "content-type": environ.get("CONTENT_TYPE", "")},
+        "queryStringParameters": {k: v[-1] for k, v in parse_qs(query, keep_blank_values=True).items()},
+        "requestContext": {"stage": "$default", "requestId": str(uuid.uuid4()),
+            "timeEpoch": int(time.time()*1000), "http": {"method": method,
+            "path": path, "sourceIp": environ.get("REMOTE_ADDR", "127.0.0.1"),
+            "protocol": environ.get("SERVER_PROTOCOL", "HTTP/1.1")}}
+    }
+    response = handler(event, None)
+    return reply(response["statusCode"], response["body"], response["headers"])
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "8734"))

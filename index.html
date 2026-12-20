@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FogStop · Delhi campus shuttle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f5;font:15px/1.45 'Segoe UI',Arial,sans-serif;color:#193b3c;--teal:#00685e;--dim:#546c6e;--line:#dde6e3}button,input,select{font:inherit;color:inherit;accent-color:var(--teal)}button,select,input[type=range]{cursor:pointer}button,select{border:1px solid #d6e1df;background:white;border-radius:10px;padding:9px 14px;font-weight:600}button:hover,select:hover{background:#eaf4f1}button:disabled{opacity:.5;cursor:auto}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce8420;outline-offset:3px}header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:1152px;width:92%;margin:auto}.bar,.row,nav,.flex,.logo,.chip,.badge{display:flex;align-items:center;gap:10px}.row,.bar{justify-content:space-between}.bar{height:74px}.logo{font-size:25px;letter-spacing:-1.3px;font-weight:750}.logo svg{width:40px;height:40px}nav{gap:4px;background:#eff3f1;padding:4px;border-radius:13px}nav button{background:none;border:0;padding:8px 20px;color:var(--dim)}nav .active{background:white;color:var(--teal);box-shadow:0 1px 5px #12362f20}.icon{width:19px;height:19px;vertical-align:-4px;flex-shrink:0}button .icon{margin-right:5px}.small,small,footer{font-size:13px;color:var(--dim)}.title{margin:25px 0 17px;gap:16px}.title h1{font-size:24px;font-weight:650;letter-spacing:-.7px;margin:0}.tag,.chip,.badge{font-size:13px;font-weight:650;border-radius:8px;background:#dceee9;color:#125f55;padding:6px 10px;width:fit-content}.tag{background:#163f40;color:white;letter-spacing:.5px}.chip{background:#fff9ec;color:#894414;border:1px solid #dcac734d}.title .small{font-weight:600}.hero{position:relative;overflow:hidden;border-radius:23px;isolation:isolate;background:#f6eedc;min-height:278px;padding:30px 36px;display:flex;align-items:center}.art{position:absolute;right:0;top:0;height:100%;width:69%;z-index:-1}.hero h2{font-size:clamp(45px,5vw,70px);line-height:1.05;letter-spacing:-3px;margin:3px 0 12px;font-weight:700;color:#123638}.hero h2.compact{font-size:42px;letter-spacing:-1.5px;max-width:480px}.hero h2 span{font-size:.44em;letter-spacing:-1px}.hero p{margin:0;font-size:17px}.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:1.7px;font-weight:700;margin:18px 0 5px}.hero strong{font-weight:700;color:#006154}.grid{margin:20px 0;display:grid;grid-template-columns:1.08fr 1fr;gap:20px}.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:23px 26px;box-shadow:0 3px 8px #132a2510;min-width:0}.panel h2,dialog h2{font-size:20px;letter-spacing:-.45px;margin:0}.link{padding:4px 0;border:none;background:none;color:var(--teal);font-size:14px;font-weight:650}.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:19px 0 14px}label{font-weight:600;font-size:14px}select{display:block;width:100%;margin-top:7px;padding:11px 10px}.steps{display:flex;align-items:center;justify-content:space-between;margin-top:7px;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:44px}.steps button{border:none;font-size:20px;padding:6px 15px;color:var(--teal)}.estimate{border-radius:13px;background:#edf6f3;padding:15px 17px;display:flex;gap:16px;margin:16px 0}.estimate>div{flex:1}.estimate>div+div{padding-left:20px;border-left:1px solid #cbded9}.estimate b{display:block;font-size:22px;letter-spacing:-.6px}.estimate small{display:block}.muted{color:var(--dim)}.note{font-size:14px;line-height:1.55;margin:12px 0 0}.stops{margin:19px 0 10px}.stop{display:flex;position:relative;align-items:center;gap:11px;padding:12px 10px;width:100%;font-size:15px;background:transparent;border:none;text-align:left;font-weight:550}.stop b{margin-left:auto;font-variant-numeric:tabular-nums}.dot{width:13px;height:13px;flex-shrink:0;border-radius:50%;border:3px solid #7aa19a;background:white;z-index:1}.stop:not(:last-child):after{content:"";position:absolute;top:50%;bottom:-50%;left:15px;border-left:3px solid #c7dad6}.past{color:#647878}.past .dot,.picked .dot{background:var(--teal);border-color:var(--teal)}.picked{background:#e0f2eb;color:#005d51}.picked .dot{box-shadow:0 0 0 4px #b5e3d8}.flag{font-size:11px;text-transform:uppercase;letter-spacing:.6px;font-weight:700}.primary{background:#00685e;color:white;border-color:#00685e;padding:12px 18px}.primary:hover{background:#064940}.danger{background:#972f23;border-color:#972f23}.danger:hover{background:#782419}hr{border:none;border-top:1px solid var(--line);margin:16px 0}footer{margin:16px 0 26px}footer button{font-size:13px!important}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);border-radius:12px;padding:13px 22px;color:white;background:#153938;box-shadow:0 3px 20px #15282825;z-index:4}dialog{border:0;border-radius:20px;max-width:min(520px,94vw);color:inherit;padding:25px}dialog::backdrop{background:#10292980}dialog p{overflow-wrap:anywhere}input[type=range]{width:100%;margin:18px 0}#alert{background:#ffe1d6;padding:18px;font-weight:600;border-radius:15px;margin:20px auto}.big{font-size:45px;letter-spacing:-2px;font-weight:700}.log{padding:14px 0;border-bottom:1px solid var(--line)}.dispatch{background:#123e40;color:white;border-radius:18px;padding:23px 27px}.dispatch p{margin:5px 0 0;color:#d0e5df}.dispatch h2{margin:0;font-size:26px}.preview{padding:17px;background:#edf6f3;border-radius:12px;margin:15px 0}.aws{font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere;background:#12383a;color:#deffeb;border-radius:12px;padding:17px}.aws div{margin:6px 0}html[lang=hi] .hero h2{letter-spacing:0;line-height:1.4}html[lang=hi] *{letter-spacing:0}
+@media(max-width:900px){.art{width:64%;mask-image:linear-gradient(90deg,transparent,#000 35%)}.hero{padding:25px}.panel{padding:18px}.grid{gap:12px}.ctrl{gap:8px}.flag{font-size:10px}.stop{font-size:14px;gap:8px}.hero p{max-width:41vw}.hero h2.compact{font-size:34px;max-width:41vw}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.bar{height:auto;padding:13px 0;flex-wrap:wrap}.logo{font-size:23px}.logo svg{width:34px;height:34px}nav{order:3;width:100%}nav button{flex:1;padding:8px 2px}.title{flex-wrap:wrap;gap:7px;margin:17px 0 12px}.title h1{font-size:19px}.tag{font-size:12px}.hero{padding:19px 20px 146px;min-height:342px;align-items:flex-start}.hero h2{font-size:50px}.hero h2.compact{font-size:29px;max-width:none}.hero p{font-size:15px;max-width:none}.art{width:100%;height:174px;top:auto;bottom:0;mask-image:linear-gradient(transparent,#000 33%)}.eyebrow{margin-top:12px}.panel h2{font-size:18px}.grid{margin:13px 0}.small,small{font-size:12px}.ctrl{grid-template-columns:1.1fr 1fr}.estimate{gap:8px;padding:13px}.estimate>div+div{padding-left:12px}.estimate b{font-size:19px}.stop{padding-right:4px}.dispatch{padding:20px}.dispatch h2{font-size:21px}.row{flex-wrap:wrap}.steps button{padding:6px 10px}.flag{letter-spacing:0;font-size:9px}footer{justify-content:center!important}#toast{width:90%}}
+@media(max-width:760px){#delayBox .row:last-child{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}#delayBox button{padding:9px 2px}.hero{padding-bottom:169px}.ctrl>*{min-width:0}.steps button{padding:6px 8px}}
+@media(max-width:355px){.bar button{font-size:13px;padding:8px}.logo{font-size:19px}.ctrl{grid-template-columns:1fr}.panel{padding:14px}.estimate b{font-size:16px}.stop{font-size:13px;gap:6px}}
+</style></head><body>
+<header><div class="bar">
+<div class="logo"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#00685e"/><rect x="10" y="8" width="22" height="24" rx="6" fill="#fff"/><path d="M13 14h16v9H13z" fill="#00685e"/><path d="M13 31v3m16-3v3" stroke="white" stroke-width="3"/><path d="M4 21h13M4 25h9" stroke="#ffbc4c" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="27" r="1.7" fill="#00685e"/><circle cx="27" cy="27" r="1.7" fill="#00685e"/></svg>FogStop</div>
+<nav><button id="ride" onclick="switchView(false)"></button><button id="desk" onclick="switchView(true)"></button></nav>
+<div class="flex"><button id="lang" onclick="language()"></button><button id="share" onclick="share()"></button></div></div></header>
+<main><div id="heading"></div><div id="alert" role="alert" hidden></div><section id="app"><p>Connecting to the shuttle…</p></section><footer class="row" id="footer"></footer></main>
+<dialog id="dialog"><div class="row"><h2 id="modalTitle"></h2><button aria-label="Close" onclick="$('dialog').close()">×</button></div><div id="detail"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script>
+const $=id=>document.getElementById(id), t=(en,hi)=>hindi?hi:en, clock=n=>n==null?'—':String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'), min=n=>n+' '+t('min','मिनट');
+const icons={bus:'M5 17h14V6q0-3-7-3T5 6v11zm0-6h14M7 17v3m10-3v3M8 14h1m6 0h1',desk:'M4 6h7m4 0h5M4 12h3m4 0h9M4 18h10m4 0h2M11 4v4M7 10v4m7 2v4',share:'M9 12l7-5m-7 6 7 4M8 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0',fog:'M2 10h16M6 14h16M3 18h13M8 6h13',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',pin:'M19 10q0 4-7 11-7-7-7-11a7 7 0 1 1 14 0M14 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',code:'M7 7l-5 5 5 5m10-10 5 5-5 5m-4-13-2 16'};
+const icon=k=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
+const query=new URLSearchParams(location.search);
+function saved(k){try{return localStorage.getItem('fs-'+k)}catch{return null}}
+function save(k,v){try{localStorage.setItem('fs-'+k,v)}catch{}}
+const pref=(k,def,max,low=0)=>{let raw=query.get(k)??saved(k)??def,v=/^\d+$/.test(raw)?Number(raw):def;return Number.isInteger(v)&&v>=low&&v<=max?v:def};
+let stop=pref('stop',3,4),walk=pref('walk',6,30,1),early=pref('early',3,15),hindi=!!pref('hi',0,1),desk=location.hash==='#dispatch',trip,serial=0,offline=false,busy=false,timer,changed=false,conflict=false,reading=false;
+const nameOf=s=>hindi?s.hi:s.en, reason=r=>({fog:t('Dense fog','घना कोहरा'),traffic:t('Traffic','ट्रैफ़िक'),cancel:t('Cancelled','रद्द')})[r];
+function toast(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3400)}
+function modal(title,body){$('modalTitle').textContent=title;$('detail').innerHTML=body;$('dialog').showModal()}
+function switchView(value){if(desk===value||busy)return;desk=value;changed=false;conflict=false;$('alert').hidden=!offline;history.replaceState(null,'',location.pathname+(desk?'#dispatch':''));render();refresh()}
+function language(){
+ const draft=desk&&changed&&$('why')?[$('why').value,$('delay').value]:null;
+ hindi=!hindi;save('hi',+hindi);history.replaceState(null,'',location.pathname+(desk?'#dispatch':''));render();
+ if(draft){$('why').value=draft[0];$('delay').value=draft[1];preview(true)}
+ if(conflict)showConflict()
+}
+function showConflict(){
+ conflict=true;$('dialog').close();$('alert').hidden=false;
+ $('alert').innerHTML=t('Another dispatcher changed the trip.','दूसरे ऑपरेटर ने यात्रा बदल दी।')+' <button onclick="refresh(true)">'+t('Load latest','नया अपडेट देखें')+'</button>';
+ if($('send'))$('send').disabled=true
+}
+function stepWalk(delta){
+ const n=Math.min(30,Math.max(1,walk+delta));
+ if(n!==walk)edit('walk',n,delta>0?'plus':'minus')
+}
+function edit(key,n,focus=key){
+  if(key==='stop')stop=n;if(key==='walk')walk=n;if(key==='early')early=n;
+  save(key,n);history.replaceState(null,'',location.pathname);
+  return refresh(true,focus)
+}
+async function refresh(force=false,focus=''){
+ const id=++serial;reading=true;
+ try{
+  const res=await fetch('/trip?stop='+stop+'&walk='+walk+'&early='+early,{cache:'no-store',signal:AbortSignal.timeout(4500)});
+  if(!res.ok)throw Error();const data=await res.json();if(id!==serial)return;
+  const update=trip&&trip.version!==data.version;
+  if(update&&desk&&changed&&!force&&!offline){showConflict();return}
+  if(update)$('dialog').close();
+  conflict=false;
+  const repaint=force||!trip||offline||update||trip.stop!==data.stop||trip.walk!==data.walk||trip.early!==data.early;
+  trip=data;offline=false;$('alert').hidden=true;
+  if(repaint){if(update&&!desk)toast(t('Dispatch updated your trip','यात्रा की नई जानकारी मिली'));render();if(focus)$(focus)?.focus({preventScroll:true})}
+ }catch(e){if(id!==serial)return;offline=true;conflict=false;$('alert').hidden=false;$('alert').textContent=t('Connection lost. Timing advice is paused. Retrying…','कनेक्शन टूट गया। समय की जानकारी रुकी हुई है। फिर कोशिश हो रही है…');$('app').innerHTML='';$('footer').innerHTML='';$('dialog').close()}
+ finally{if(id===serial)reading=false}
+}
+const scene=`<svg viewBox="0 0 770 300" class="art" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b7d7d8"/><stop offset=".6" stop-color="#ffedcf"/><stop offset="1" stop-color="#e0c2a0"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#f6eedc"/><stop offset=".32" stop-color="#f6eedc" stop-opacity=".7"/><stop offset=".62" stop-color="#f6eedc" stop-opacity="0"/></linearGradient>
+<linearGradient id="glass" x2=".2" y2="1"><stop stop-color="#102e39"/><stop offset="1" stop-color="#4f7979"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffdb70"/><stop offset=".53" stop-color="#ffb938"/><stop offset="1" stop-color="#ea8226"/></linearGradient>
+<g id="tree"><path fill="currentColor" d="M-5 0q6-35-8-63l12 21 8-32-4 40 17-19Q1-25 4 0z"/><path fill="currentColor" d="M-22-52q-22-8-8-25-7-17 10-22 7-20 27-12 22-1 21 19 17 11 5 24 5 18-19 18-22 14-36-2Z"/></g>
+<g id="lamp" fill="none" stroke="currentColor" stroke-width="3"><path d="M0 0v-151q0-13 15-13h25"/><path d="M30-163h20" stroke-width="7" stroke-linecap="round"/><path d="M27-159h23" stroke="#ffdb88"/></g>
+<g id="wheel"><ellipse rx="17" ry="23" fill="#132930"/><ellipse cx="3" rx="12" ry="17" fill="#3a5156"/><ellipse cx="3" rx="8" ry="11" fill="#b5b6aa"/><ellipse cx="3" rx="4" ry="6" fill="#30454a"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h770v300H0z"/>
+<circle cx="350" cy="100" r="91" fill="#fff6dc" opacity=".24"/><circle cx="350" cy="100" r="57" fill="#fff5d2"/>
+<path d="M122 92h251m-79 27h152M497 59h223M38 146h380" stroke="#fffae9" opacity=".43" stroke-width="6" stroke-linecap="round"/>
+<g fill="#7e9d9e" opacity=".38"><path d="M105 207v-49h59v-23h19v-10h30v45h38v-31h49v38h34v-34h25v-8h17v33h54v-54h29v9h16v56h95v-75h21v33h42v-22h18v-16h38v45h81v88z"/>
+<path fill-rule="evenodd" d="M211 203v-62h-4v-9h4v-13h8v-11h1V91h-3v-6h13v-7h32v7h13v6h-3v17h2v11h8v13h4v9h-5v62h-21v-44a14 14 0 0 0-28 0v44z"/></g>
+<g color="#87a5a3"><use href="#tree" transform="translate(196 225) scale(.8)"/><use href="#tree" transform="translate(285 222) scale(.54)"/><use href="#tree" transform="translate(334 224) scale(.43)"/><use href="#tree" transform="translate(652 217) scale(1.2)"/></g>
+<g color="#598989"><use href="#tree" transform="translate(137 231) scale(1.17)"/><use href="#tree" transform="translate(701 230) scale(1.55)"/><use href="#lamp" transform="translate(337 227) scale(.57)"/><use href="#lamp" transform="translate(409 230) scale(.86)"/></g>
+<g color="#346363"><use href="#tree" transform="translate(764 231) scale(1.93)"/><use href="#lamp" transform="translate(680 230) scale(-1.23 1.23)"/></g>
+<path d="M0 202q140-40 320-11t450-15v49H0" fill="#f6efdc" opacity=".4"/>
+<g fill="none" stroke="#365b5c" stroke-width="2.2" stroke-linecap="round"><path d="M423 53q7 0 10 6 3-7 12-9m11-16q6 0 9 5 3-6 10-7m-6 32q5-1 8 4 4-6 9-7"/></g>
+<path d="M0 221H770v79H0z" fill="#87a4a0"/><path d="M770 232Q519 211 225 231q206 2 74 69h471" fill="#48696c"/><path d="M296 226q279-10 474 15v-5q-202-23-474-10" fill="#ebdbc1"/><path d="M309 294l55-25h22l-45 25zm81-37 27-13h9l-21 13z" fill="#fae6ba"/>
+<ellipse cx="553" cy="265" rx="147" ry="12" fill="#223f45" opacity=".54"/>
+<g transform="translate(420 82)">
+<path fill="#132e36" d="M26 123h208v45l-64 12H12z"/><use href="#wheel" x="40" y="169"/><use href="#wheel" x="132" y="171"/><use href="#wheel" transform="translate(220 153) scale(.8)"/>
+<path fill="#d37c20" d="M117 2l110 22q13 3 14 20l4 101-10 5q-2-22-15-19t-14 26l-78 17Z"/>
+<path fill="url(#gold)" d="M24 2Q6 3 5 23L1 153q0 13 13 15l111 7q21 1 20-15L142 26Q141 2 117 2Z"/>
+<path d="M147 23l83 13q6 1 6 10l2 50-89 2Z" fill="url(#glass)"/>
+<path d="M157 24l1 76m19-73 1 72m18-69 1 69m16-65 1 64m13-62 1 62" stroke="#eba942" stroke-width="4"/>
+<path d="M149 107l91-4 1 12-92 9z" fill="#174f50"/>
+<rect x="13" y="11" width="121" height="24" rx="6" fill="#17383e"/>
+<text x="73" y="28" font-family="monospace" font-size="13" text-anchor="middle" font-weight="bold" fill="#ffce62">08  CAMPUS</text>
+<path d="M13 49q0-9 9-9h101q10 0 10 10l2 46q0 9-10 9l-107-2q-9 0-8-9Z" fill="url(#glass)"/>
+<path d="M46 40h25L31 103H13Zm39 0h8l-37 63h-9Z" fill="#92baba" opacity=".26"/>
+<path d="M72 40v62M-4 46q-6-13 14-11m121-1q27 1 24 13M23 97l32-12m30 13 32-12" stroke="#123138" stroke-width="3" fill="none"/>
+<g fill="#18373a"><rect x="-10" y="40" width="11" height="24" rx="4"/><rect x="149" y="41" width="12" height="24" rx="4"/><path d="M3 112l139 3v9L3 121z"/><rect x="44" y="131" width="56" height="16" rx="5"/><path d="M3 155l140 6v11L5 166z"/></g>
+<path d="M50 136h44m-44 6h44" stroke="#628388" stroke-width="2"/>
+<g fill="#fff4bf" stroke="#d78b31" stroke-width="2"><rect x="10" y="128" width="24" height="15" rx="6"/><rect x="109" y="132" width="25" height="15" rx="6"/></g>
+<path d="M10 131l-99 67h70l52-57zm102 5-64 67h75l11-63z" fill="#fff7b3" opacity=".13"/>
+<rect x="56" y="153" width="32" height="10" rx="2" fill="#ffd65a"/></g>
+<path d="M0 0h770v300H0z" fill="url(#fade)"/></svg>`;
+function render(){
+ document.documentElement.lang=hindi?'hi':'en';
+ $('ride').innerHTML=icon('bus')+t('My ride','मेरी यात्रा');$('desk').innerHTML=icon('desk')+t('Dispatch','संचालन');
+ $('ride').className=desk?'':'active';$('desk').className=desk?'active':'';
+ $('lang').textContent=t('हिन्दी','English');$('share').innerHTML=icon('share')+t('Share','साझा करें');
+ if(!trip||offline)return;
+ const d=trip,s=d.stops[d.stop],ok=s.eta!=null&&!s.passed;
+ $('heading').innerHTML=`<div class="row title"><div class="flex"><span class="tag">${t('Route','रूट')} 08</span><h1>${t('Delhi campus shuttle','दिल्ली कैंपस शटल')}</h1></div><div class="flex small">${icon('clock')}${t('Simulation','सिमुलेशन')} · 07:35 AM IST</div></div>`;
+ $('footer').innerHTML=`<span>${t('Demo data · No live GPS · Checks for updates every 3 seconds','डेमो डेटा · लाइव GPS नहीं · हर 3 सेकंड में अपडेट')}</span><button class="link" onclick="inspectAPI()">${icon('code')} AWS Lambda Powertools ↗</button>`;
+ if(desk){dispatchView();return}
+ const headline={wait:clock(d.leave)+' <span>AM</span>',go:t('Leave now','अभी निकलें'),short:t('You may miss it','बस छूट सकती है'),past:t('Bus departed','बस निकल गई'),cancel:t('Trip cancelled','यात्रा रद्द')}[d.status];
+ const advice={wait:t('Stay indoors for <strong>'+min(d.remaining)+' more</strong> before you walk.','निकलने से पहले <strong>'+min(d.remaining)+' और</strong> अंदर रहें।'),go:t('You may have less time at the stop than planned.','स्टॉप पर कम समय मिल सकता है।'),short:t('Your walk could take longer than the time left.','स्टॉप तक पहुँचने में ज़्यादा समय लग सकता है।'),past:t('Choose an upcoming pickup or another ride.','अगला स्टॉप या दूसरी सवारी चुनें।'),cancel:t('Check with campus transport for an alternative.','दूसरी सवारी के लिए कैंपस से संपर्क करें।')}[d.status];
+ const picker=(key,val,low,high,label)=>`<div><label id="${key}Label">${label}</label><div class="steps" role="group" aria-labelledby="${key}Label"><button aria-label="− ${label}" id="minus" onclick="stepWalk(-1)" ${val===low?'disabled':''}>−</button><b>${min(val)}</b><button aria-label="+ ${label}" id="plus" onclick="stepWalk(1)" ${val===high?'disabled':''}>+</button></div></div>`;
+ $('app').innerHTML=`<div class="hero">${scene}<div><div class="chip">${icon('fog')} ${reason(d.reason)}${d.delay?' · '+min(d.delay)+t(' delay',' देरी'):''}</div>
+ <div class="eyebrow">${d.status==='wait'?t('Leave home by','घर से निकलें'):t('Pickup status','पिकअप की स्थिति')} · ${nameOf(s)}</div>
+ <h2 class="${d.status==='wait'?'':'compact'}">${headline}</h2><p>${advice}</p></div></div>
+ <div class="grid"><article class="panel"><div class="row"><h2>${t('Your pickup','आपका पिकअप')}</h2><button class="link" onclick="explain()">${t('How it works','कैसे काम करता है')} ↗</button></div>
+ <div class="ctrl"><label>${t('Boarding stop','स्टॉप चुनें')}<select id="stop" onchange="edit('stop',+this.value)">${d.stops.map((a,i)=>'<option value="'+i+'" '+(i===d.stop?'selected':'')+'>'+nameOf(a)+'</option>').join('')}</select></label>
+ ${picker('walk',d.walk,1,30,t('Walking time','पैदल समय'))}</div>
+ <div class="estimate"><div><small>${t('Earliest estimate','जल्दी आने का अनुमान')}</small><b>${ok?clock(s.earliest)+' AM':'—'}</b></div><div><small>${t('Expected arrival','अनुमानित आगमन')}</small><b>${ok?clock(s.eta)+' AM':'—'}</b></div></div>
+ <div class="row"><label for="early">${t('Arrive early by','पहले पहुँचें')}</label><select style="width:auto;margin:0;padding:6px" id="early" onchange="edit('early',+this.value)">${Array.from({length:16},(_,i)=>'<option value="'+i+'" '+(i===early?'selected':'')+'>'+min(i)+'</option>').join('')}</select></div>
+ <p class="note muted">${ok?t('We plan for the bus to regain up to '+min(s.margin)+'. Your walk and buffer come off the earlier estimate.','बस '+min(s.margin)+' की भरपाई कर सकती है। पहले अनुमान से पैदल समय और बफ़र घटाया गया है।'):advice}</p></article>
+ <article class="panel"><div class="row"><h2>${t('Route timeline','रूट का समय')}</h2><span class="badge">${d.reason==='cancel'?reason('cancel'):t('Towards campus','कैंपस की ओर')}</span></div>
+ <div class="stops">${d.stops.map((a,i)=>`<button class="stop ${i===d.stop?'picked':''} ${a.passed?'past':''}" onclick="edit('stop',${i})" aria-pressed="${i===d.stop}"><span class="dot"></span>${nameOf(a)}<span class="flag">${i===d.stop?t('Your stop','आपका स्टॉप'):a.passed?t('Left','गई'):i===2&&a.eta?t('Next','अगला'):''}</span><b>${clock(a.eta)}</b></button>`).join('')}</div>
+ <hr><div class="row small"><span>${t('All times AM · Select a stop to plan','सुबह का समय · स्टॉप चुनें')}</span><b>${t('Update','अपडेट')} #${d.version}</b></div></article></div>`;
+}
+function explain(){
+ const s=trip.stops[trip.stop];
+ modal(t('How we plan your walk','समय कैसे निकला'),(trip.leave==null?'':`<p>${t('Timetable','समय सारणी')} <b>${clock(s.scheduled)}</b> + ${min(trip.delay)} = <b>${clock(s.eta)}</b></p>
+ <p>${t('Possible recovery','संभावित भरपाई')} −${min(s.margin)} → <b>${clock(s.earliest)}</b></p>
+ <p>${t('Walk','पैदल')} −${min(trip.walk)} · ${t('Buffer','बफ़र')} −${min(trip.early)}</p>
+ <div class="preview">${t('Planned departure','निकलने का समय')} <b>${clock(trip.leave)} AM</b><br>${min(trip.extra)} ${t('extra indoors from now compared with the original timetable.','अब से मूल समय के मुकाबले अधिक समय अंदर।')}</div>`)+
+ '<p>'+t('This simulation allows two minutes of recovery per leg after Punjabi Bagh. The assumption is illustrative. The bus could arrive earlier. The clock stays at 07:35 so you can compare scenarios.','पंजाबी बाग के बाद हर पड़ाव पर दो मिनट की भरपाई मानी गई है। यह केवल उदाहरण है। बस पहले आ सकती है। तुलना के लिए समय 07:35 पर स्थिर है।')+'</p>')
+}
+function inspectAPI(){
+ modal(t('Running API','चल रहा API'),`<p>${t('Every rider calculation and dispatch update runs through the AWS open-source HTTP API resolver.','हर गणना और अपडेट AWS के ओपन सोर्स HTTP API से चलता है।')}</p>
+ <div class="aws"><b>${trip.engine}</b><div>APIGatewayHttpResolver</div><div>GET /trip → 200 · v${trip.version}</div><div>Request ID · ${trip.request}</div><div>Storage · ${trip.store}</div></div>
+ <p>${trip.store==='Local SQLite'?t('Running locally. The Python server passes HTTP API v2 events to the Lambda handler. No cloud deployment.','लोकल सर्वर Lambda हैंडलर को HTTP API v2 इवेंट भेजता है। क्लाउड पर तैनात नहीं है।'):t('AWS deployment mode','AWS मोड')}</p>
+ <a href="/trip?stop=${stop}&walk=${walk}&early=${early}" target="_blank" rel="noopener">${t('View JSON response','JSON देखें')} ↗</a>`)
+}
+function dispatchView(){
+ changed=false;
+ $('app').innerHTML=`<div class="dispatch row"><div><h2>${t('Morning dispatch','सुबह का संचालन')}</h2><p>${t('Last departure · Punjabi Bagh at 07:32 AM','पिछला प्रस्थान · पंजाबी बाग सुबह 07:32')}</p></div><span class="chip">${reason(trip.reason)} ${trip.delay?' · +'+min(trip.delay):''}</span></div>
+ <div class="grid"><article class="panel"><h2>${t('Update remaining stops','अगले स्टॉप अपडेट करें')}</h2><hr>
+ <label>${t('Service status','सेवा की स्थिति')}<select id="why" onchange="preview(true)">${['fog','traffic','cancel'].map(r=>'<option value="'+r+'" '+(r===trip.reason?'selected':'')+'>'+reason(r)+'</option>').join('')}</select></label><br>
+ <div id="delayBox"><div class="row"><label for="delay">${t('Total delay','कुल देरी')}</label><b id="mins"></b></div>
+ <input type="range" min="10" max="60" value="${trip.delay||18}" id="delay" oninput="preview(true)">
+ <div class="row">${[10,18,30,45,60].map(n=>'<button onclick="setDelay('+n+')">+'+n+'</button>').join('')}</div></div>
+ <div class="preview" id="preview"></div>
+ <button style="width:100%" class="primary" id="send" onclick="send(false)"></button>
+ <p class="small">${t('Shared demo. Every open rider view on this server receives the update.','साझा डेमो। इस सर्वर के सभी यात्री स्क्रीन को अपडेट मिलेगा।')}</p></article>
+ <article class="panel"><div class="row"><h2>${t('Dispatch history','अपडेट का इतिहास')}</h2><button class="link" onclick="confirmReset()">${t('Reset demo','डेमो रीसेट करें')} ↺</button></div>
+ ${trip.history.map(item=>`<div class="row log"><span>#${item.version} · ${reason(item.reason)}</span><b>${item.delay?'+'+min(item.delay):'—'}</b></div>`).join('')}
+ <p class="small">${t('Latest eight changes, newest first. Completed stops stay fixed.','नवीनतम आठ बदलाव। पिछले स्टॉप का समय स्थिर रहेगा।')}</p><hr>
+ <h2>${t('Rider view','यात्री की स्क्रीन')}</h2><p class="muted">${t('Open a second tab to see one update change every remaining pickup.','दूसरे टैब में सभी अगले स्टॉप के बदलाव देखें।')}</p>
+ <button onclick="window.open('/?stop=3&hi='+Number(hindi),'_blank','noopener')">${t('Open rider tab','यात्री टैब खोलें')} ↗</button></article></div>`;
+ preview(false)
+}
+function setDelay(n){$('delay').value=n;preview(true)}
+function preview(dirty){
+ changed=dirty;const n=+$('delay').value,cancel=$('why').value==='cancel';
+ $('delayBox').hidden=cancel;$('mins').textContent='+'+min(n);
+ $('preview').innerHTML='<b>'+t('Preview','पूर्वावलोकन')+'</b>'+trip.stops.slice(2).map(s=>'<div class="row"><span>'+nameOf(s)+'</span><span>'+clock(s.eta)+' → <b>'+(cancel?reason('cancel'):clock(s.scheduled+n))+'</b></span></div>').join('');
+ $('send').className=cancel?'primary danger':'primary';$('send').textContent=cancel?t('Cancel remaining pickups','अगले पिकअप रद्द करें'):t('Publish to riders','यात्रियों को अपडेट दें');
+ $('send').disabled=busy||conflict||($('why').value===trip.reason&&(cancel||n===trip.delay))
+}
+function confirmReset(){modal(t('Reset this simulation?','डेमो रीसेट करें?'),'<p>'+t('Restore the 18-minute fog delay and clear the shared demo history.','18 मिनट की देरी बहाल करें और साझा डेमो इतिहास साफ़ करें।')+'</p><button class="primary" onclick="$(\'dialog\').close();send(true)">'+t('Reset demo','रीसेट करें')+'</button>')}
+async function send(reset){
+ if(busy||offline||!desk||conflict)return;
+ busy=true;serial++;reading=false;$('send').disabled=true;
+ const why=$('why').value;
+ try{
+ const res=await fetch('/dispatch',{method:'POST',headers:{'Content-Type':'application/json','X-FogStop':'demo'},signal:AbortSignal.timeout(5000),body:JSON.stringify({version:trip.version,reset,reason:why,delay:why==='cancel'?0:+$('delay').value})});
+ if(res.status===409)toast(t('Another operator updated first. Review the latest trip.','नया अपडेट पहले आ गया। फिर जाँचें।'));
+ else if(!res.ok)throw Error();else toast(t('Trip updated for riders','यात्रियों की जानकारी अपडेट हुई'))
+ }catch{toast(t('Could not confirm the change. Check history.','बदलाव की पुष्टि नहीं हुई। इतिहास देखें।'))}
+ finally{busy=false;changed=false;await refresh(true)}
+}
+async function share(){
+ const url=location.origin+'/?stop='+stop+'&hi='+Number(hindi);
+ try{await navigator.clipboard.writeText(url);toast(t('Stop link copied · Local links work on this computer only','लिंक कॉपी हुआ · लोकल लिंक इसी कंप्यूटर पर चलेगा'))}
+ catch{modal(t('Rider link','यात्री लिंक'),'<p>'+url+'</p>')}
+}
+render();refresh();setInterval(()=>{if(!busy&&!reading&&!document.hidden)refresh()},3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)refresh()})
+</script></body></html>

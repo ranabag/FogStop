@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: FogStop public simulation only. All visitors can edit the fictional trip.
+Resources:
+  Trips:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+  Shuttle:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: python3.13
+      Handler: app.handler
+      CodeUri: .
+      Timeout: 8
+      MemorySize: 256
+      Environment:
+        Variables:
+          TRIP_TABLE: !Ref Trips
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+              Resource: !GetAtt Trips.Arn
+      Events:
+        Home:
+          Type: HttpApi
+          Properties:
+            Path: /
+            Method: GET
+        ReadTrip:
+          Type: HttpApi
+          Properties:
+            Path: /trip
+            Method: GET
+        ChangeTrip:
+          Type: HttpApi
+          Properties:
+            Path: /dispatch
+            Method: POST
+Outputs:
+  Url:
+    Value: !Sub 'https://${ServerlessHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/'

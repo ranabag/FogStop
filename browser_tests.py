@@ -13,8 +13,8 @@ from unittest.mock import patch
 import app
 
 HARNESS = r"""<!doctype html><title>FogStop tests</title>
-<iframe id="r" width="390" height="1400" src="/?stop=3&walk=6&early=3&hi=0"></iframe>
-<iframe id="d" width="1100" height="900" src="/?hi=0#dispatch"></iframe>
+<iframe id="r" width="390" height="1400" src="/?mode=replay&stop=3&walk=6&early=3&hi=0"></iframe>
+<iframe id="d" width="1100" height="900" src="/?mode=replay&hi=0#dispatch"></iframe>
 <pre id="result">pending</pre><script>
 const results=[];
 function check(label,condition){results.push([label,!!condition])}
@@ -103,6 +103,17 @@ window.onload=async()=>{
   check('malformed JSON does not mutate trip',malformed.status===400&&original.version===after.version);
   check('missing route returns 404',(await fetch('/missing')).status===404);
   check('invalid walking time returns 400',(await fetch('/trip?walk=-1')).status===400);
+  R('timeMode').click();await r.refresh(true);
+  const tm=new Date(r.Date.now()+330*60000);
+  check('clock matches IST',R('ist').textContent.startsWith(tm.toISOString().slice(11,16)));
+  const leave=new Date(r.Date.now()+340*60000).toISOString().slice(11,16);
+  check('leave time follows actual clock',r.document.querySelector('.hero h2').innerText.startsWith(leave));
+  const base=r.Date.now();r.Date.now=()=>base+60000;await r.refresh();
+  check('one elapsed minute reduces wait',text().includes('9 min more'));
+  r.Date.now=()=>base+25*60000;await r.refresh();
+  check('elapsed pickup clears forecast',text().includes('Bus departed'));
+  R('timeMode').click();await r.refresh(true);
+  check('replay remains deterministic',text().includes('07:45')&&text().includes('10 min more'));
  }catch(e){results.push([String(e)+' '+e.stack,false])}
  document.getElementById('result').textContent=JSON.stringify(results)
 }

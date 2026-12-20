@@ -65,8 +65,8 @@ def commit(state):
         return db.execute("UPDATE trip SET version=?, data=? WHERE id=1 AND version=?",
                           (previous + 1, data, previous)).rowcount == 1
 
-def project(state, stop, walk, early, request_id):
-    now, delay = state["now"], state["delay"]
+def project(state, stop, walk, early, request_id, elapsed=0):
+    now, delay = state["now"] + elapsed, state["delay"]
     cancelled = state["reason"] == "cancel"
     rows = []
     for i, (en, hi, scheduled) in enumerate(STOPS):
@@ -74,7 +74,8 @@ def project(state, stop, walk, early, request_id):
         passed = i < 2
         eta = scheduled + 18 if passed else None if cancelled else scheduled + delay
         # Model two minutes of possible recovery per remaining leg, at most.
-        margin = 0 if passed or cancelled else min(2 * (i - 1), delay, eta - now)
+        margin = 0 if passed or cancelled else min(2 * (i - 1), delay, eta - state["now"])
+        passed = passed or (eta is not None and eta < now)
         rows.append(dict(en=en, hi=hi, scheduled=scheduled, eta=eta, passed=passed,
                          margin=margin, earliest=None if eta is None else eta - margin))
     target = rows[stop]
@@ -84,7 +85,7 @@ def project(state, stop, walk, early, request_id):
     remaining = max(0, leave - now) if leave is not None else 0
     status = ("past" if target["passed"] else "cancel" if cancelled else
               "short" if now + walk > target["earliest"] else "go" if not remaining else "wait")
-    return {**state, "stops": rows, "stop": stop, "walk": walk, "early": early,
+    return {**state, "now": now, "stops": rows, "stop": stop, "walk": walk, "early": early,
             "leave": leave, "remaining": remaining, "extra": min(remaining, delay - target["margin"]),
             "status": status, "engine": "AWS Lambda Powertools " + __version__,
             "store": "Amazon DynamoDB" if TABLE else "Local SQLite",
@@ -106,11 +107,12 @@ def trip():
     try:
         stop, walk, early = [int(q.get(key, default)) for key, default in
                               (("stop", 3), ("walk", 6), ("early", 3))]
-        if not (0 <= stop < len(STOPS) and 1 <= walk <= 30 and 0 <= early <= 15):
+        elapsed = int(q.get("elapsed", 0))
+        if not (0 <= stop < len(STOPS) and 1 <= walk <= 30 and 0 <= early <= 15 and 0 <= elapsed <= 1440):
             raise ValueError()
     except (ValueError, TypeError):
         return result({"error": "Invalid pickup, walk or buffer."}, 400)
-    return result(project(read(), stop, walk, early, api.current_event.request_context.request_id))
+    return result(project(read(), stop, walk, early, api.current_event.request_context.request_id, elapsed))
 
 @api.post("/dispatch")
 def dispatch():
